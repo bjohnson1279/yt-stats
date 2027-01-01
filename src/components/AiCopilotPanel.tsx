@@ -153,6 +153,7 @@ export const AiCopilotPanel: React.FC<AiCopilotPanelProps> = ({
         <div className="flex items-center gap-2">
           <div className="inline-flex rounded-lg p-1 bg-slate-950/80 border border-slate-800 text-xs">
             <button
+              type="button"
               onClick={() => setProvider('heuristic')}
               className={`flex items-center gap-1.5 px-3 py-1.5 rounded-md font-medium transition-all ${
                 provider === 'heuristic'
@@ -164,6 +165,7 @@ export const AiCopilotPanel: React.FC<AiCopilotPanelProps> = ({
               Instant Statistical Engine
             </button>
             <button
+              type="button"
               onClick={() => setProvider('ollama')}
               className={`flex items-center gap-1.5 px-3 py-1.5 rounded-md font-medium transition-all ${
                 provider === 'ollama'
@@ -206,6 +208,7 @@ export const AiCopilotPanel: React.FC<AiCopilotPanelProps> = ({
       {/* Action Buttons */}
       <div className="flex flex-wrap items-center gap-3">
         <button
+          type="button"
           onClick={handleGenerateReport}
           disabled={isLoadingReport}
           className="flex items-center gap-2 px-4 py-2.5 rounded-xl font-bold text-xs bg-gradient-to-r from-indigo-500 to-purple-600 hover:from-indigo-600 hover:to-purple-700 text-white shadow-lg shadow-indigo-500/20 transition-all disabled:opacity-50"
@@ -219,6 +222,7 @@ export const AiCopilotPanel: React.FC<AiCopilotPanelProps> = ({
         </button>
 
         <button
+          type="button"
           onClick={handleBatchClassify}
           disabled={isClassifying}
           className="flex items-center gap-2 px-4 py-2.5 rounded-xl font-semibold text-xs bg-slate-800 hover:bg-slate-700 text-slate-200 border border-slate-700 transition-all disabled:opacity-50"
@@ -245,6 +249,7 @@ export const AiCopilotPanel: React.FC<AiCopilotPanelProps> = ({
               )}
             </span>
             <button
+              type="button"
               onClick={copyToClipboard}
               className="flex items-center gap-1 px-2.5 py-1 rounded-lg text-xs bg-slate-900 hover:bg-slate-800 border border-slate-700 text-slate-300 transition-colors"
             >
