@@ -3,9 +3,8 @@
 import React, { useState, useMemo } from 'react';
 import {
   ResponsiveContainer,
-  ComposedChart,
+  ScatterChart,
   Scatter,
-  Line,
   XAxis,
   YAxis,
   ZAxis,
@@ -82,19 +81,19 @@ export const RegressionScatterPlot: React.FC<RegressionScatterPlotProps> = ({
     });
 
     // Generate trendline points across domain
-    const trendline: Array<{ x: number; trendY: number }> = [];
+    const trendline: Array<{ x: number; y: number }> = [];
     if (ageModel) {
       const step = Math.max(10, Math.floor((maxD - minD) / 40));
       for (let d = minD; d <= maxD; d += step) {
         const predLog = ageModel.intercept + (ageModel.slopes.daysSinceUpload ?? 0) * d;
         const trendVal = scaleMode === 'log10' ? predLog : Math.round(10 ** predLog);
-        trendline.push({ x: d, trendY: trendVal });
+        trendline.push({ x: d, y: trendVal });
       }
       // Add exact maxD endpoint
       const endLog = ageModel.intercept + (ageModel.slopes.daysSinceUpload ?? 0) * maxD;
       trendline.push({
         x: maxD,
-        trendY: scaleMode === 'log10' ? endLog : Math.round(10 ** endLog),
+        y: scaleMode === 'log10' ? endLog : Math.round(10 ** endLog),
       });
     }
 
@@ -323,7 +322,8 @@ export const RegressionScatterPlot: React.FC<RegressionScatterPlotProps> = ({
       {/* Chart Canvas */}
       <div className="w-full h-[460px] pt-2">
         <ResponsiveContainer width="100%" height="100%">
-          <ComposedChart
+          {/* ScatterChart, because ComposedChart has no tooltips for single points */}
+          <ScatterChart
             margin={{ top: 20, right: 30, bottom: 30, left: 20 }}
           >
             <CartesianGrid strokeDasharray="3 3" stroke="#1e293b" />
@@ -351,15 +351,11 @@ export const RegressionScatterPlot: React.FC<RegressionScatterPlotProps> = ({
             <Tooltip content={renderTooltip} />
 
             {/* OLS Trendline */}
-            <Line
+            <Scatter
               data={trendlineData}
-              dataKey="trendY"
-              type="monotone"
-              stroke="#38bdf8"
-              strokeWidth={2.5}
-              dot={false}
-              activeDot={false}
-              isAnimationActive={true}
+              line={{ stroke: '#38bdf8', strokeWidth: 2.5 }}
+              shape={() => <g />}
+              isAnimationActive={false}
               name="OLS Expected Curve"
             />
 
@@ -379,12 +375,12 @@ export const RegressionScatterPlot: React.FC<RegressionScatterPlotProps> = ({
                     stroke="#0f172a"
                     strokeWidth={1.5}
                     fillOpacity={payload.opacity ?? 0.85}
-                    className="cursor-pointer transition-all hover:scale-150 hover:stroke-white"
+                    className="cursor-pointer transition-all [transform-box:fill-box] origin-center hover:scale-150 hover:stroke-white"
                   />
                 );
               }}
             />
-          </ComposedChart>
+          </ScatterChart>
         </ResponsiveContainer>
       </div>
     </div>
