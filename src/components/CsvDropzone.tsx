@@ -149,6 +149,7 @@ export const CsvDropzone: React.FC<CsvDropzoneProps> = ({
       )}
 
       {/* Drop Zone Box */}
+      {/* biome-ignore lint/a11y/useSemanticElements: a button element cannot contain the file input. */}
       <div
         onDragOver={onDragOver}
         onDragLeave={onDragLeave}
@@ -160,7 +161,6 @@ export const CsvDropzone: React.FC<CsvDropzoneProps> = ({
             fileInputRef.current?.click();
           }
         }}
-        // biome-ignore lint/a11y/useSemanticElements: a <button> cannot contain the file input.
         role="button"
         tabIndex={0}
         className={`border-2 border-dashed rounded-xl p-8 text-center cursor-pointer transition-all duration-200 relative group ${
