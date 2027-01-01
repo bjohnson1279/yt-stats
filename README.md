@@ -29,7 +29,7 @@ The script outputs:
 1. `<channel_slug>_full_channel_stats.csv` (contains full catalog view counts, publish dates, durations, and Log10 OLS age regression multipliers).
 2. `<channel_slug>_artist_scorecard.csv` (contains repeat artist/topic performance metrics and win rates).
 
-Both files are formatted to be dropped directly into the web dashboard's CSV dropzone.
+Drop the first file directly into the web dashboard's CSV dropzone. The scorecard has one row per artist, not per video, so the dashboard cannot load it.
 
 ## Content analysis across channel types
 
