@@ -111,6 +111,7 @@ export const CsvDropzone: React.FC<CsvDropzoneProps> = ({
 
         <div className="flex items-center gap-2">
           <button
+            type="button"
             onClick={() => setShowHelp(!showHelp)}
             className="flex items-center gap-1.5 px-3 py-2 text-xs font-medium text-slate-300 hover:text-white bg-slate-800/80 hover:bg-slate-700/80 border border-slate-700 rounded-lg transition-colors"
           >
@@ -118,6 +119,7 @@ export const CsvDropzone: React.FC<CsvDropzoneProps> = ({
             Export Guide
           </button>
           <button
+            type="button"
             onClick={onLoadSampleData}
             className={`flex items-center gap-1.5 px-3.5 py-2 text-xs font-semibold rounded-lg border transition-all ${
               dataSource === 'sample'
@@ -147,11 +149,20 @@ export const CsvDropzone: React.FC<CsvDropzoneProps> = ({
       )}
 
       {/* Drop Zone Box */}
+      {/* biome-ignore lint/a11y/useSemanticElements: a button element cannot contain the file input. */}
       <div
         onDragOver={onDragOver}
         onDragLeave={onDragLeave}
         onDrop={onDrop}
         onClick={() => fileInputRef.current?.click()}
+        onKeyDown={(e) => {
+          if (e.target === e.currentTarget && (e.key === 'Enter' || e.key === ' ')) {
+            e.preventDefault();
+            fileInputRef.current?.click();
+          }
+        }}
+        role="button"
+        tabIndex={0}
         className={`border-2 border-dashed rounded-xl p-8 text-center cursor-pointer transition-all duration-200 relative group ${
           isDragging
             ? 'border-red-500 bg-red-950/20 scale-[0.99]'

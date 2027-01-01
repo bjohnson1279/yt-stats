@@ -216,6 +216,7 @@ export const FunnelDiagnosticsTable: React.FC<FunnelDiagnosticsTableProps> = ({
       <div className="flex flex-col md:flex-row md:items-center justify-between gap-3 pt-2">
         <div className="flex flex-wrap items-center gap-1.5">
           <button
+            type="button"
             onClick={() => setSelectedCategory('ALL')}
             className={`px-3 py-1.5 rounded-xl text-xs font-semibold border transition-all ${
               selectedCategory === 'ALL'
@@ -227,6 +228,7 @@ export const FunnelDiagnosticsTable: React.FC<FunnelDiagnosticsTableProps> = ({
           </button>
 
           <button
+            type="button"
             onClick={() => setSelectedCategory('Breakout Hit')}
             className={`flex items-center gap-1.5 px-3 py-1.5 rounded-xl text-xs font-semibold border transition-all ${
               selectedCategory === 'Breakout Hit'
@@ -239,6 +241,7 @@ export const FunnelDiagnosticsTable: React.FC<FunnelDiagnosticsTableProps> = ({
           </button>
 
           <button
+            type="button"
             onClick={() => setSelectedCategory('Subscriber Fatigue (Low CTR)')}
             className={`flex items-center gap-1.5 px-3 py-1.5 rounded-xl text-xs font-semibold border transition-all ${
               selectedCategory === 'Subscriber Fatigue (Low CTR)'
@@ -251,6 +254,7 @@ export const FunnelDiagnosticsTable: React.FC<FunnelDiagnosticsTableProps> = ({
           </button>
 
           <button
+            type="button"
             onClick={() => setSelectedCategory('AlgorithmCapped (Low Impressions)')}
             className={`flex items-center gap-1.5 px-3 py-1.5 rounded-xl text-xs font-semibold border transition-all ${
               selectedCategory === 'AlgorithmCapped (Low Impressions)'
@@ -263,6 +267,7 @@ export const FunnelDiagnosticsTable: React.FC<FunnelDiagnosticsTableProps> = ({
           </button>
 
           <button
+            type="button"
             onClick={() => setSelectedCategory('Retention Drop (Low AVD)')}
             className={`flex items-center gap-1.5 px-3 py-1.5 rounded-xl text-xs font-semibold border transition-all ${
               selectedCategory === 'Retention Drop (Low AVD)'
@@ -275,6 +280,7 @@ export const FunnelDiagnosticsTable: React.FC<FunnelDiagnosticsTableProps> = ({
           </button>
 
           <button
+            type="button"
             onClick={() => setSelectedCategory('Baseline Performer')}
             className={`flex items-center gap-1.5 px-3 py-1.5 rounded-xl text-xs font-semibold border transition-all ${
               selectedCategory === 'Baseline Performer'

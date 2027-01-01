@@ -107,7 +107,7 @@ export const RegressionScatterPlot: React.FC<RegressionScatterPlotProps> = ({
   }, [videos, ageModel, scaleMode, filterHighlight]);
 
   // Custom Rich Tooltip
-  const CustomTooltip = ({ active, payload }: any) => {
+  const renderTooltip = ({ active, payload }: any) => {
     if (!active || !payload || !payload.length) return null;
     const data = payload[0].payload as (typeof chartData)[0];
     if (!data || !data.videoTitle) return null;
@@ -215,6 +215,7 @@ export const RegressionScatterPlot: React.FC<RegressionScatterPlotProps> = ({
           {/* Scale Mode Toggle */}
           <div className="inline-flex rounded-lg p-1 bg-slate-950/80 border border-slate-800 text-xs">
             <button
+              type="button"
               onClick={() => setScaleMode('log10')}
               className={`px-3 py-1.5 rounded-md font-semibold transition-all ${
                 scaleMode === 'log10'
@@ -225,6 +226,7 @@ export const RegressionScatterPlot: React.FC<RegressionScatterPlotProps> = ({
               Log₁₀ Scale (Linear Model)
             </button>
             <button
+              type="button"
               onClick={() => setScaleMode('linear')}
               className={`px-3 py-1.5 rounded-md font-semibold transition-all ${
                 scaleMode === 'linear'
@@ -239,6 +241,7 @@ export const RegressionScatterPlot: React.FC<RegressionScatterPlotProps> = ({
           {/* Filter Highlight */}
           <div className="inline-flex rounded-lg p-1 bg-slate-950/80 border border-slate-800 text-xs">
             <button
+              type="button"
               onClick={() => setFilterHighlight('ALL')}
               className={`px-2.5 py-1.5 rounded-md font-medium transition-colors ${
                 filterHighlight === 'ALL'
@@ -249,6 +252,7 @@ export const RegressionScatterPlot: React.FC<RegressionScatterPlotProps> = ({
               All
             </button>
             <button
+              type="button"
               onClick={() => setFilterHighlight('OVER')}
               className={`px-2.5 py-1.5 rounded-md font-medium transition-colors ${
                 filterHighlight === 'OVER'
@@ -259,6 +263,7 @@ export const RegressionScatterPlot: React.FC<RegressionScatterPlotProps> = ({
               Over (≥1.25x)
             </button>
             <button
+              type="button"
               onClick={() => setFilterHighlight('UNDER')}
               className={`px-2.5 py-1.5 rounded-md font-medium transition-colors ${
                 filterHighlight === 'UNDER'
@@ -269,6 +274,7 @@ export const RegressionScatterPlot: React.FC<RegressionScatterPlotProps> = ({
               Under (&lt;0.8x)
             </button>
             <button
+              type="button"
               onClick={() => setFilterHighlight('BREAKOUT')}
               className={`px-2.5 py-1.5 rounded-md font-medium transition-colors ${
                 filterHighlight === 'BREAKOUT'
@@ -342,7 +348,7 @@ export const RegressionScatterPlot: React.FC<RegressionScatterPlotProps> = ({
               }
             />
             <ZAxis range={[70, 70]} />
-            <Tooltip content={<CustomTooltip />} />
+            <Tooltip content={renderTooltip} />
 
             {/* OLS Trendline */}
             <Line

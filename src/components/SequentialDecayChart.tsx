@@ -34,7 +34,7 @@ export const SequentialDecayChart: React.FC<SequentialDecayChartProps> = ({
   if (!decaySummary || decaySummary.length === 0) return null;
 
   // Custom Tooltip
-  const CustomTooltip = ({ active, payload, label }: any) => {
+  const renderTooltip = ({ active, payload, label }: any) => {
     if (!active || !payload || !payload.length) return null;
     const item = decaySummary.find((d) => d.appearanceBucket === label);
     if (!item) return null;
@@ -152,7 +152,7 @@ export const SequentialDecayChart: React.FC<SequentialDecayChartProps> = ({
               tickFormatter={(val) => `${val.toFixed(1)}%`}
               name="CTR %"
             />
-            <Tooltip content={<CustomTooltip />} />
+            <Tooltip content={renderTooltip} />
             <Legend
               wrapperStyle={{ paddingTop: 10, fontSize: 12 }}
               formatter={(value) => <span className="text-slate-300">{value}</span>}

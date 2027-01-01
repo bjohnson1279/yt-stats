@@ -89,6 +89,7 @@ export default function DashboardPage() {
 
           <div className="flex items-center gap-3">
             <button
+              type="button"
               onClick={() => setIsDropzoneExpanded(!isDropzoneExpanded)}
               className="flex items-center gap-1.5 px-3 py-1.5 rounded-lg text-xs font-semibold bg-slate-800 hover:bg-slate-700 border border-slate-700 text-slate-200 transition-all"
             >
@@ -97,6 +98,7 @@ export default function DashboardPage() {
             </button>
 
             <button
+              type="button"
               onClick={loadSampleData}
               title="Reset to 60-video cover band sample dataset"
               className="hidden md:flex items-center gap-1.5 px-3 py-1.5 rounded-lg text-xs font-semibold bg-slate-900 hover:bg-slate-800 border border-slate-800 text-slate-300 transition-all"
@@ -148,6 +150,7 @@ export default function DashboardPage() {
               <Filter className="w-3.5 h-3.5" /> Genre:
             </span>
             <button
+              type="button"
               onClick={() => setFilters((prev) => ({ ...prev, selectedGenre: 'ALL' }))}
               className={`px-3 py-1 rounded-lg text-xs font-medium border transition-all ${
                 filters.selectedGenre === 'ALL'
@@ -159,6 +162,7 @@ export default function DashboardPage() {
             </button>
             {allGenres.map((genre) => (
               <button
+                type="button"
                 key={genre}
                 onClick={() => setFilters((prev) => ({ ...prev, selectedGenre: genre }))}
                 className={`px-2.5 py-1 rounded-lg text-xs font-medium border transition-all ${
@@ -189,11 +193,12 @@ export default function DashboardPage() {
 
         {/* Tab Navigation Pills */}
         <div className="flex items-center gap-2 overflow-x-auto pb-1 border-b border-slate-800">
-          <button onClick={() => setActiveTab('content')}
+          <button type="button" onClick={() => setActiveTab('content')}
             className={`px-4 py-2.5 rounded-xl text-xs font-bold shrink-0 ${activeTab === 'content' ? 'bg-indigo-600 text-white' : 'text-slate-400 hover:text-white'}`}>
             Topics &amp; Formats
           </button>
           <button
+            type="button"
             onClick={() => setActiveTab('regression')}
             className={`flex items-center gap-2 px-4 py-2.5 rounded-xl text-xs font-bold transition-all shrink-0 ${
               activeTab === 'regression'
@@ -206,6 +211,7 @@ export default function DashboardPage() {
           </button>
 
           <button
+            type="button"
             onClick={() => setActiveTab('repeat_artists')}
             className={`flex items-center gap-2 px-4 py-2.5 rounded-xl text-xs font-bold transition-all shrink-0 ${
               activeTab === 'repeat_artists'
@@ -218,6 +224,7 @@ export default function DashboardPage() {
           </button>
 
           <button
+            type="button"
             onClick={() => setActiveTab('sequential_decay')}
             className={`flex items-center gap-2 px-4 py-2.5 rounded-xl text-xs font-bold transition-all shrink-0 ${
               activeTab === 'sequential_decay'
@@ -230,6 +237,7 @@ export default function DashboardPage() {
           </button>
 
           <button
+            type="button"
             onClick={() => setActiveTab('funnel')}
             className={`flex items-center gap-2 px-4 py-2.5 rounded-xl text-xs font-bold transition-all shrink-0 ${
               activeTab === 'funnel'
@@ -242,6 +250,7 @@ export default function DashboardPage() {
           </button>
 
           <button
+            type="button"
             onClick={() => setActiveTab('copilot')}
             className={`flex items-center gap-2 px-4 py-2.5 rounded-xl text-xs font-bold transition-all shrink-0 ${
               activeTab === 'copilot'
@@ -254,6 +263,7 @@ export default function DashboardPage() {
           </button>
 
           <button
+            type="button"
             onClick={() => setActiveTab('methodology')}
             className={`flex items-center gap-2 px-4 py-2.5 rounded-xl text-xs font-bold transition-all shrink-0 ${
               activeTab === 'methodology'
