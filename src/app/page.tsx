@@ -19,6 +19,7 @@ import {
 } from 'lucide-react';
 import { useCatalogAnalytics } from '@/hooks/useCatalogAnalytics';
 import { CsvDropzone } from '@/components/CsvDropzone';
+import { hasValidPublishDate } from '@/lib/youtube_studio_stats_engine';
 import { OverviewKpiCards } from '@/components/OverviewKpiCards';
 import { RegressionScatterPlot } from '@/components/RegressionScatterPlot';
 import { SequentialDecayChart } from '@/components/SequentialDecayChart';
@@ -48,6 +49,7 @@ export default function DashboardPage() {
   >('content');
 
   const [isDropzoneExpanded, setIsDropzoneExpanded] = useState(false);
+  const undatedCount = rawVideos.filter((v) => !hasValidPublishDate(v)).length;
 
   // Handle batch title / genre enrichment from AI Copilot
   const handleBatchEnrich = (classified: any[]) => {
@@ -116,6 +118,7 @@ export default function DashboardPage() {
           {dataSource === 'sample'
             ? 'Demo data: illustrative cover-band records, not an authenticated YouTube Studio export. Private metrics and external popularity values are not verified channel measurements.'
             : 'Analyzing your uploaded CSV. Content grouping works across channel types; artist scorecards, cover sequencing, and AI enrichment remain music-specific tools.'}
+          {undatedCount > 0 && ` Left out of the analysis because they have no readable publish date: ${undatedCount}.`}
         </p>
         {/* CSV Dropzone (Collapsible or always visible when expanded) */}
         {(isDropzoneExpanded || rawVideos.length === 0) && (

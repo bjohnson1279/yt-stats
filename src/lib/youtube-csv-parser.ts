@@ -61,6 +61,13 @@ export function parseCleanNumber(val: any): number {
   return isNaN(n) ? 0 : n;
 }
 
+// A dash separates artist and song only next to a space, so "Blink-182" and "Anti-Hero" stay whole.
+const SEPARATOR = /\s+[-–—]\s*|\s*[-–—]\s+/;
+
+// "(Punk Rock Cover)" describes the style. "(Billie Eilish Cover)" names the artist.
+const STYLE_ONLY =
+  /^(?:(?:rock|punk|metal|pop|acoustic|hard|heavy|soft|modern|alternative|alt|epic|indie|folk|country|jazz|piano)[\s/&-]*)+$/i;
+
 /**
  * Deterministic Regex Parser for YouTube Cover Video Titles.
  * Handles common music and cover-band patterns:
@@ -100,7 +107,7 @@ export function extractSongAndArtistFromTitle(videoTitle: string): {
 
   // Pattern 2: Artist - "Song Title" (Cover)
   // e.g. Paramore - "Misery Business" (Cover)
-  const quotedSongMatch2 = clean.match(/^([^"[-–—]+)\s*[-–—]\s*"([^"]+)"/i);
+  const quotedSongMatch2 = clean.match(/^([^"]+?)\s*[-–—]\s*"([^"]+)"/);
   if (quotedSongMatch2) {
     return {
       parsedArtist: quotedSongMatch2[1].trim(),
@@ -111,7 +118,11 @@ export function extractSongAndArtistFromTitle(videoTitle: string): {
   // Pattern 3: Song Title (Artist Cover)
   // e.g. Bad Guy (Billie Eilish Cover)
   const artistCoverInParensMatch = clean.match(/^([^(]+)\((.+?)\s+cover\)/i);
-  if (artistCoverInParensMatch) {
+  if (
+    artistCoverInParensMatch &&
+    !SEPARATOR.test(artistCoverInParensMatch[1].trim()) &&
+    !STYLE_ONLY.test(artistCoverInParensMatch[2])
+  ) {
     return {
       parsedSongTitle: artistCoverInParensMatch[1].trim(),
       parsedArtist: artistCoverInParensMatch[2].trim(),
@@ -121,13 +132,13 @@ export function extractSongAndArtistFromTitle(videoTitle: string): {
   // Pattern 4: Artist - Song Title (Cover) or Artist - Song Title
   // e.g. Queen - Bohemian Rhapsody (Cover)
   // Note: We check if there's a delimiter '-' or '–' or '—'
-  const dashSplit = clean.split(/\s*[-–—]\s*/);
+  const dashSplit = clean.split(SEPARATOR);
   if (dashSplit.length >= 2) {
     let partA = dashSplit[0].trim();
-    let partB = dashSplit.slice(1).join(' - ').replace(/[([]\s*cover\s*[)\]]/gi, '').trim();
+    let partB = dashSplit.slice(1).join(' - ').replace(/[([][^()[\]]*\bcover\b[^()[\]]*[)\]]/gi, '').trim();
 
     // Remove any trailing '| BandName' or '/ BandName'
-    partB = partB.split(/\s*[|/]\s*/)[0].trim();
+    partB = partB.split(/\s*\|\s*|\s+\/\s+/)[0].trim();
 
     // Often Part A is Artist and Part B is Song, or Part A is Song and Part B is Artist
     // Heuristic: Check if part B ends with "Cover" or if Part A had quotes
@@ -144,10 +155,10 @@ export function extractSongAndArtistFromTitle(videoTitle: string): {
  * Maps raw CSV row object to YouTubeStudioVideoRow.
  */
 function normalizeCsvRow(row: Record<string, any>): YouTubeStudioVideoRow | null {
-  // Normalize header keys (lowercase, trimmed, strip quotes)
+  // Normalize header keys. harvest_channel.py writes underscores: "Publish_Date".
   const normalized: Record<string, any> = {};
   for (const [key, val] of Object.entries(row)) {
-    const k = key.trim().toLowerCase();
+    const k = key.replace(/_/g, ' ').trim().toLowerCase();
     normalized[k] = val;
   }
 
@@ -184,10 +195,10 @@ function normalizeCsvRow(row: Record<string, any>): YouTubeStudioVideoRow | null
     normalized['published date'] ??
     normalized['publish date'] ??
     normalized['date'] ??
-    new Date().toISOString().split('T')[0];
+    '';
 
   const durationSeconds = parseDurationToSeconds(
-    normalized['duration'] ?? normalized['video duration']
+    normalized['duration'] ?? normalized['video duration'] ?? normalized['duration seconds']
   );
 
   const views = parseCleanNumber(normalized['views']);

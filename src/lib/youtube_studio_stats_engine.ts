@@ -288,6 +288,10 @@ export function fitMultipleLinearRegression(
 // 3. FULL PIPELINE: ENRICH VIDEOS, COMPUTE MULTIPLIERS & DIAGNOSE FUNNEL
 // ============================================================================
 
+export function hasValidPublishDate(video: YouTubeStudioVideoRow): boolean {
+  return !Number.isNaN(new Date(video.publishDate).getTime());
+}
+
 export function analyzeYouTubeCatalog(
   rawVideos: YouTubeStudioVideoRow[],
   referenceDate: Date = new Date()
@@ -307,7 +311,8 @@ export function analyzeYouTubeCatalog(
 } {
   // Sort chronologically so sequential artist appearance numbers (#1, #2, #3...) are accurate
   const sorted = [...rawVideos]
-    .filter((v) => v.views > 0)
+    // One video of unknown age would turn every result of the age regression into NaN
+    .filter((v) => v.views > 0 && hasValidPublishDate(v))
     .sort((a, b) => new Date(a.publishDate).getTime() - new Date(b.publishDate).getTime());
 
   const artistCountsSoFar = new Map<string, number>();
